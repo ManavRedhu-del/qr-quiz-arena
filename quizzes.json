@@ -1,0 +1,175 @@
+[
+  {
+    "id": "ai-edu-transport-15",
+    "title": "AI in Education & Transportation",
+    "category": "AI & Mobility",
+    "description": "15 multiple-choice questions on AI in Education & Transportation (25s per question).",
+    "questions": [
+      {
+        "prompt": "Duolingo's Birdbrain AI raised 30-day retention from 41% to 79% using which method?",
+        "options": [
+          "Genetic algorithms",
+          "Half-life regression",
+          "K-means clustering",
+          "Bayesian networks"
+        ],
+        "correct_index": 1,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Khan Academy's Khanmigo lifts lesson completion to 86% by doing what?",
+        "options": [
+          "Asking Socratic guiding questions",
+          "Giving direct answers",
+          "Auto-translating lectures",
+          "Scanning faces for attendance"
+        ],
+        "correct_index": 0,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Which engine schedules review quizzes right before the Ebbinghaus forgetting curve?",
+        "options": [
+          "Dynamic curriculum sequencing",
+          "Bayesian Knowledge Tracing",
+          "Spaced-repetition retention engine",
+          "OCR + NLP rubric clustering"
+        ],
+        "correct_index": 2,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Purdue's UniTime solver schedules 15,000+ university course sections in how long?",
+        "options": [
+          "4 minutes",
+          "40 minutes",
+          "1 hour",
+          "14 minutes"
+        ],
+        "correct_index": 3,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Which tools cut lecture transcription errors by 68% with searchable, time-stamped notes?",
+        "options": [
+          "Grammarly EDU",
+          "OpenAI Whisper & Otter.ai",
+          "Bhashini",
+          "ArcFace"
+        ],
+        "correct_index": 1,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Copy-pasting LLM solutions lowers independent coding retention by about how much?",
+        "options": [
+          "27%",
+          "12%",
+          "36%",
+          "48%"
+        ],
+        "correct_index": 0,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Which engineering fix protects minors' biometric data under India's DPDP Act?",
+        "options": [
+          "Offline Edge SLMs",
+          "Socratic guardrails",
+          "70/30 Co-Pilot model",
+          "On-device biometrics with local encryption"
+        ],
+        "correct_index": 3,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Pittsburgh's SURTRAC decentralized AI cut intersection wait times by about how much?",
+        "options": [
+          "21%",
+          "24%",
+          "40%",
+          "30%"
+        ],
+        "correct_index": 2,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Bengaluru Traffic Police's ASTraM (7,000+ cameras + GPS) reduces Silk Board and ORR corridor delays by?",
+        "options": [
+          "14%",
+          "24%",
+          "34%",
+          "44%"
+        ],
+        "correct_index": 1,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Uber and Ola run dynamic bipartite graph matching of riders and drivers every how many seconds?",
+        "options": [
+          "3 seconds",
+          "5 seconds",
+          "30 seconds",
+          "90 seconds"
+        ],
+        "correct_index": 0,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Ola Maps & Krutrim, trained on Indian two-wheelers and autos, deliver what gain in rain cab matching?",
+        "options": [
+          "15% faster",
+          "28% faster",
+          "34% faster",
+          "85% faster"
+        ],
+        "correct_index": 2,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Waymo One's 150,000+ weekly driverless rides achieve what reduction in injury-causing crashes?",
+        "options": [
+          "31%",
+          "50%",
+          "94%",
+          "85%"
+        ],
+        "correct_index": 3,
+        "time_limit": 25
+      },
+      {
+        "prompt": "IIT-Madras and iRAD highway blackspot AI cut pilot fatalities by about how much?",
+        "options": [
+          "31%",
+          "40%",
+          "50%",
+          "70%"
+        ],
+        "correct_index": 0,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Bengaluru commuters lose roughly how many hours annually to congestion?",
+        "options": [
+          "32 hours",
+          "72 hours",
+          "132+ hours",
+          "232 hours"
+        ],
+        "correct_index": 2,
+        "time_limit": 25
+      },
+      {
+        "prompt": "Heavy monsoon rain, glare and unmarked lanes degrade optical cameras. Which fix addresses this?",
+        "options": [
+          "Cloud GPS optimization",
+          "SAE tiers & Event Data Recorders",
+          "Edge plate blurring",
+          "4D radar + India Driving Dataset training"
+        ],
+        "correct_index": 3,
+        "time_limit": 25
+      }
+    ]
+  }
+]
