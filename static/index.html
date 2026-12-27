@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QRQuiz Arena — Scan &amp; Play Live Quizzes</title>
+  <link rel="stylesheet" href="/static/styles.css?v=3" />
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
+  <script src="/static/app.js?v=3" defer></script>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="topbar">
+    <button class="brand" id="btnHome" type="button">
+      <span class="brand-badge">QR</span>
+      <span class="brand-text">QRQuiz <strong>Arena</strong></span>
+    </button>
+    <nav class="topbar-nav">
+      <button class="nav-pill" id="navJoin" type="button">Scan to Join</button>
+      <button class="nav-pill nav-pill-primary" id="navHost" type="button">Host a Quiz</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="viewHome" class="view active">
+      <div class="hero">
+        <span class="hero-tag">Real-Time Multiplayer Quiz</span>
+        <h1>Scan the QR.<br />Play Live Together.</h1>
+        <p class="hero-sub">
+          Host a live quiz room in seconds, project the QR code, and let players join instantly
+          using the built-in camera QR scanner or their phone camera.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="homeScanBtn" type="button">
+            <span>📷</span> Open QR Scanner to Join
+          </button>
+          <button class="btn btn-secondary btn-lg" id="homeHostBtn" type="button">
+            <span>🎙️</span> Host a Live Quiz
+          </button>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="glass-card feature-card">
+          <div class="feature-icon">📷</div>
+          <h3>Built-In QR Scanner</h3>
+          <p>Scan any room QR code directly with your webcam, phone camera, or upload a QR screenshot.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Real-Time WebSockets</h3>
+          <p>Instant question sync, live answer counters, speed-weighted scoring, and streak bonuses.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <div class="feature-icon">🛠️</div>
+          <h3>Custom Quiz Builder</h3>
+          <p>Pick a ready-made trivia pack or build your own custom quiz with custom timers.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLAYER JOIN / SCANNER VIEW -->
+    <section id="viewJoin" class="view">
+      <div class="split-panel" id="joinSplitPanel">
+        <div class="glass-card scanner-card" id="scannerCard">
+          <div class="card-header">
+            <div>
+              <h2>Join via QR Scanner</h2>
+              <p class="muted">Point your camera at the host's QR code</p>
+            </div>
+            <span class="status-badge" id="scannerStatus">Ready</span>
+          </div>
+
+          <div class="scanner-box" id="scannerBox">
+            <video id="scannerVideo" playsinline muted></video>
+            <canvas id="scannerCanvas" hidden></canvas>
+            <div class="scanner-overlay">
+              <div class="scan-frame">
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+                <div class="scan-laser"></div>
+              </div>
+            </div>
+            <div class="scanner-placeholder" id="scannerPlaceholder">
+              <div class="placeholder-icon">📷</div>
+              <p>Camera is paused</p>
+              <button class="btn btn-primary" id="btnStartCamera" type="button">Start Camera Scanner</button>
+            </div>
+          </div>
+
+          <div class="scanner-controls">
+            <button class="btn btn-secondary btn-sm" id="btnToggleCamera" type="button" hidden>Switch Camera</button>
+            <button class="btn btn-secondary btn-sm" id="btnStopCamera" type="button" hidden>Stop Camera</button>
+            <label class="btn btn-secondary btn-sm file-btn">
+              Upload QR Image
+              <input type="file" id="qrFileInput" accept="image/*" hidden />
+            </label>
+          </div>
+          <p class="scanner-hint" id="scannerMessage"></p>
+        </div>
+
+        <div class="glass-card join-form-card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <h2>Enter Your Name to Join</h2>
+              <p class="muted" id="joinFormSubtitle">Room code auto-fills when you scan a QR code</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnShowScanner" hidden>Scan QR</button>
+          </div>
+
+          <form id="joinForm" class="stack-form">
+            <label class="field">
+              <span>Room Code</span>
+              <input
+                type="text"
+                id="joinRoomCode"
+                maxlength="6"
+                placeholder="e.g. QZ4829"
+                autocomplete="off"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Your Nickname</span>
+              <input
+                type="text"
+                id="joinNickname"
+                maxlength="24"
+                placeholder="e.g. Alex"
+                autocomplete="off"
+                required
+              />
+            </label>
+
+            <div class="field">
+              <span>Pick Your Avatar</span>
+              <div class="avatar-grid" id="avatarGrid">
+                <button type="button" class="avatar-btn selected" data-avatar="🦊">🦊</button>
+                <button type="button" class="avatar-btn" data-avatar="🚀">🚀</button>
+                <button type="button" class="avatar-btn" data-avatar="🐼">🐼</button>
+                <button type="button" class="avatar-btn" data-avatar="⚡">⚡</button>
+                <button type="button" class="avatar-btn" data-avatar="🦉">🦉</button>
+                <button type="button" class="avatar-btn" data-avatar="🐉">🐉</button>
+                <button type="button" class="avatar-btn" data-avatar="👾">👾</button>
+                <button type="button" class="avatar-btn" data-avatar="🌟">🌟</button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-lg full-width" type="submit">Join Quiz Room</button>
+            <p class="form-error" id="joinError"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOST SELECT / BUILDER VIEW -->
+    <section id="viewHostSetup" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Choose a Quiz to Host</h2>
+          <p class="muted">Launch a room to generate a live QR code for players to scan</p>
+        </div>
+        <button class="btn btn-primary" id="btnOpenBuilder" type="button">+ Create Custom Quiz</button>
+      </div>
+
+      <div class="quiz-grid" id="quizGrid"></div>
+    </section>
+
+    <!-- HOST LIVE ROOM VIEW -->
+    <section id="viewHostLive" class="view">
+      <!-- Lobby State -->
+      <div id="hostLobbyPanel" class="host-lobby-grid">
+        <div class="glass-card qr-panel">
+          <div class="qr-header">
+            <span class="pill-live">● LIVE LOBBY</span>
+            <h2 id="hostQuizTitle">Quiz Title</h2>
+          </div>
+
+          <div class="qr-wrapper">
+            <img id="hostQrImg" alt="Scan to join quiz room" />
+          </div>
+
+          <div class="room-code-display">
+            <span class="muted">ROOM CODE</span>
+            <strong id="hostRoomCode">------</strong>
+          </div>
+
+          <div class="qr-url-bar">
+            <input type="text" id="hostJoinUrl" readonly />
+            <button class="btn btn-secondary btn-sm" id="btnCopyUrl" type="button">Copy</button>
+          </div>
+
+          <div class="qr-mode-row">
+            <button class="btn btn-secondary btn-sm" id="btnToggleLanUrl" type="button">Use Browser Origin</button>
+            <button class="btn btn-secondary btn-sm" id="btnDownloadQr" type="button">Download QR</button>
+          </div>
+          <p class="muted" style="margin-top:10px;font-size:0.8rem;">
+            Phones must be on the same Wi-Fi network as this PC.
+          </p>
+        </div>
+
+        <div class="glass-card roster-panel">
+          <div class="card-header">
+            <div>
+              <h3>Joined Players (<span id="hostPlayerCount">0</span>)</h3>
+              <p class="muted">Players appear here as soon as they scan</p>
+            </div>
+            <button class="btn btn-primary btn-lg" id="btnStartQuiz" type="button">Start Quiz</button>
+          </div>
+
+          <div class="player-chips" id="hostPlayerList">
+            <div class="empty-state">Waiting for players to scan the QR code…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Host Active Question / Reveal -->
+      <div id="hostQuestionPanel" class="glass-card host-question-panel" hidden>
+        <div class="q-meta-bar">
+          <span class="q-badge" id="hostQProgress">Question 1 / 15</span>
+          <span class="status-badge">👁️ Host Observer (View Only)</span>
+          <span class="q-badge" id="hostAnswerCounter">0 / 0 Answered</span>
+          <span class="timer-pill" id="hostTimer">20s</span>
+        </div>
+
+        <div class="timer-track">
+          <div class="timer-fill" id="hostTimerFill"></div>
+        </div>
+
+        <h2 class="q-prompt" id="hostQPrompt">Question prompt</h2>
+
+        <div class="host-options-grid" id="hostOptionsGrid"></div>
+
+        <div id="hostLeaderboardBox" class="leaderboard-box" hidden>
+          <h3>Top Leaderboard</h3>
+          <div class="leaderboard-list" id="hostLeaderboardList"></div>
+        </div>
+
+        <div class="host-controls">
+          <button class="btn btn-secondary" id="btnRevealNow" type="button">Reveal Answer Now</button>
+          <button class="btn btn-primary btn-lg" id="btnNextQuestion" type="button" hidden>Next Question</button>
+          <button class="btn btn-danger btn-sm" id="btnEndQuiz" type="button">End Quiz</button>
+        </div>
+      </div>
+
+      <!-- Host Final Podium -->
+      <div id="hostFinishedPanel" class="glass-card podium-panel" hidden>
+        <span class="hero-tag">Quiz Complete</span>
+        <h2 id="hostFinalTitle">Final Standings</h2>
+        <div class="podium-grid" id="hostPodium"></div>
+        <div class="leaderboard-list" id="hostFinalList"></div>
+        <div class="podium-actions">
+          <button class="btn btn-primary" id="btnHostAnother" type="button">Host Another Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYER LIVE VIEW -->
+    <section id="viewPlayerLive" class="view">
+      <!-- Waiting in Lobby -->
+      <div id="playerLobbyPanel" class="glass-card center-panel">
+        <div class="player-badge-big" id="playerSelfBadge">🦊 Alex</div>
+        <h2>You're in the room!</h2>
+        <p class="muted" id="playerRoomSubtitle">Room QZ4829</p>
+        <div class="pulse-ring">Waiting for host to start the quiz…</div>
+        <div class="mini-roster" id="playerLobbyRoster"></div>
+      </div>
+
+      <!-- Active Question -->
+      <div id="playerQuestionPanel" class="glass-card player-q-panel" hidden>
+        <div class="q-meta-bar">
+          <span class="q-badge" id="playerQProgress">Q1 / 5</span>
+          <span class="q-badge" id="playerScorePill">Score: 0</span>
+          <span class="timer-pill" id="playerTimer">20s</span>
+        </div>
+        <div class="timer-track">
+          <div class="timer-fill" id="playerTimerFill"></div>
+        </div>
+        <h2 class="q-prompt" id="playerQPrompt">Question</h2>
+        <div class="answer-grid" id="playerAnswerGrid"></div>
+        <p class="player-status-msg" id="playerStatusMsg"></p>
+      </div>
+
+      <!-- Reveal Feedback -->
+      <div id="playerRevealPanel" class="glass-card center-panel" hidden>
+        <div class="feedback-banner" id="playerFeedbackBanner"></div>
+        <div class="correct-answer-pill" id="playerCorrectAnswer"></div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="muted">Total Score</span>
+            <strong id="playerRevealScore">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="muted">Streak</span>
+            <strong id="playerRevealStreak">0 🔥</strong>
+          </div>
+          <div class="stat-box">
+            <span class="muted">Rank</span>
+            <strong id="playerRevealRank">1st</strong>
+          </div>
+        </div>
+        <div class="leaderboard-box" style="text-align:left;margin-bottom:16px;">
+          <h3>Rankings &amp; Points</h3>
+          <div class="leaderboard-list" id="playerRevealLeaderboard"></div>
+        </div>
+        <p class="muted">Next question starting in 2 seconds…</p>
+      </div>
+
+      <!-- Final Podium -->
+      <div id="playerFinishedPanel" class="glass-card podium-panel" hidden>
+        <span class="hero-tag">Final Results</span>
+        <h2 id="playerFinalTitle">Quiz Finished!</h2>
+        <div class="podium-grid" id="playerPodium"></div>
+        <div class="leaderboard-list" id="playerFinalList"></div>
+        <div class="podium-actions">
+          <button class="btn btn-primary" id="btnPlayerJoinAnother" type="button">Scan Another Quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CUSTOM QUIZ BUILDER MODAL -->
+  <div class="modal-backdrop" id="builderModal" hidden>
+    <div class="modal-card glass-card">
+      <div class="card-header">
+        <h2>Create Custom Quiz</h2>
+        <button class="btn btn-secondary btn-sm" id="btnCloseBuilder" type="button">✕</button>
+      </div>
+      <form id="builderForm" class="stack-form">
+        <div class="two-col">
+          <label class="field">
+            <span>Quiz Title</span>
+            <input type="text" id="builderTitle" placeholder="e.g. Friday Team Trivia" required />
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <input type="text" id="builderCategory" placeholder="e.g. General" value="Custom" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>Description</span>
+          <input type="text" id="builderDesc" placeholder="Short description for players" />
+        </label>
+
+        <div id="builderQuestions" class="builder-questions"></div>
+
+        <div class="builder-actions">
+          <button class="btn btn-secondary" id="btnAddQuestion" type="button">+ Add Question</button>
+          <button class="btn btn-primary" type="submit">Save Quiz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
